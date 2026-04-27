@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synapticdb"
+version = "0.1.0"
+description = "SynapticDB — a differentiable database that stores text inside a Modern Continuous Hopfield Network (no external vector store, no record table)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+authors = [{ name = "SynapticDB Authors" }]
+keywords = [
+    "hopfield-network",
+    "associative-memory",
+    "vector-database",
+    "differentiable-database",
+    "retrieval",
+    "continual-learning",
+    "ewc",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.23",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+encoder = ["sentence-transformers>=2.2"]
+faiss = ["faiss-cpu>=1.7"]
+datasets = ["datasets>=2.14"]
+bench = [
+    "sentence-transformers>=2.2",
+    "faiss-cpu>=1.7",
+    "psutil>=5.9",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+synapticdb-bench = "synapticdb.benchmark:main"
+
+[project.urls]
+Homepage = "https://github.com/datnguyencoder/synapticdb"
+Issues = "https://github.com/datnguyencoder/synapticdb/issues"
+
+[tool.setuptools.packages.find]
+include = ["synapticdb*"]
+exclude = ["tests*", "examples*", "scripts*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+]

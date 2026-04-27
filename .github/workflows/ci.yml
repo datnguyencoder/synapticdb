@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install CPU-only PyTorch
+        run: |
+          python -m pip install --upgrade pip wheel
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
+      - name: Install package + dev extras
+        run: pip install -e '.[dev,faiss]'
+      - name: Lint
+        run: ruff check synapticdb tests examples
+      - name: Run tests
+        run: pytest -q
+      - name: Smoke benchmark (offline encoder)
+        run: |
+          synapticdb-bench \
+            --sizes 200 1000 \
+            --seeds 0 1 \
+            --queries 50 \
+            --forgetting-n 200 \
+            --forgetting-batches 4 \
+            --out results/ci_bench.json
