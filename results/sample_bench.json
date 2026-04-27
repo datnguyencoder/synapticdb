@@ -1,0 +1,205 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "sizes": [
+    1000,
+    5000
+  ],
+  "accuracy_synaptic": [
+    {
+      "system": "synapticdb",
+      "n": 1000,
+      "recall_at_1_mean": 0.9933333333333333,
+      "recall_at_1_std": 0.005773502691896263,
+      "recall_at_5_mean": 1.0,
+      "recall_at_5_std": 0.0,
+      "converged_pct_mean": 0.899999996026357,
+      "converged_pct_std": 0.026457521671453203,
+      "mean_iters_mean": 6.233333428700765,
+      "mean_iters_std": 0.1985782268068853
+    },
+    {
+      "system": "synapticdb",
+      "n": 5000,
+      "recall_at_1_mean": 0.6066666666666667,
+      "recall_at_1_std": 0.05507570547286101,
+      "recall_at_5_mean": 0.7466666666666667,
+      "recall_at_5_std": 0.037859388972001855,
+      "converged_pct_mean": 0.38333332538604736,
+      "converged_pct_std": 0.04041450979763486,
+      "mean_iters_mean": 12.543333053588867,
+      "mean_iters_std": 0.2665207629009407
+    }
+  ],
+  "accuracy_faiss": [
+    {
+      "system": "faiss-flat-ip",
+      "n": 1000,
+      "recall_at_1_mean": 1.0,
+      "recall_at_1_std": 0.0,
+      "recall_at_5_mean": 1.0,
+      "recall_at_5_std": 0.0,
+      "converged_pct_mean": 1.0,
+      "converged_pct_std": 0.0,
+      "mean_iters_mean": 1.0,
+      "mean_iters_std": 0.0
+    },
+    {
+      "system": "faiss-flat-ip",
+      "n": 5000,
+      "recall_at_1_mean": 1.0,
+      "recall_at_1_std": 0.0,
+      "recall_at_5_mean": 1.0,
+      "recall_at_5_std": 0.0,
+      "converged_pct_mean": 1.0,
+      "converged_pct_std": 0.0,
+      "mean_iters_mean": 1.0,
+      "mean_iters_std": 0.0
+    }
+  ],
+  "latency_synaptic": [
+    {
+      "system": "synapticdb",
+      "n": 1000,
+      "p50_ms_mean": 3.1947020000112993,
+      "p50_ms_std": 0.5493332508467089,
+      "p99_ms_mean": 11.153651053333917,
+      "p99_ms_std": 2.3503851825867437,
+      "mean_ms_mean": 3.8227237333353514,
+      "mean_ms_std": 0.6479912319228691,
+      "memory_mb_mean": 1.46484375,
+      "memory_mb_std": 0.0
+    },
+    {
+      "system": "synapticdb",
+      "n": 5000,
+      "p50_ms_mean": 16.14966199997525,
+      "p50_ms_std": 5.6079590022306265,
+      "p99_ms_mean": 45.501792773357806,
+      "p99_ms_std": 23.128677951719784,
+      "mean_ms_mean": 16.500916156667245,
+      "mean_ms_std": 6.652184673424853,
+      "memory_mb_mean": 7.32421875,
+      "memory_mb_std": 0.0
+    }
+  ],
+  "latency_faiss": [
+    {
+      "system": "faiss-flat-ip",
+      "n": 1000,
+      "p50_ms_mean": 0.07228983334546986,
+      "p50_ms_std": 0.017238910352130897,
+      "p99_ms_mean": 0.29516200328771525,
+      "p99_ms_std": 0.09809311900262353,
+      "mean_ms_mean": 0.09257798000589901,
+      "mean_ms_std": 0.01354177800905506,
+      "memory_mb_mean": 1.46484375,
+      "memory_mb_std": 0.0
+    },
+    {
+      "system": "faiss-flat-ip",
+      "n": 5000,
+      "p50_ms_mean": 0.32510733331037045,
+      "p50_ms_std": 0.12498624054035859,
+      "p99_ms_mean": 0.9974703666178671,
+      "p99_ms_std": 0.6025943924324586,
+      "mean_ms_mean": 0.38374580666944286,
+      "mean_ms_std": 0.1780186776311035,
+      "memory_mb_mean": 7.32421875,
+      "memory_mb_std": 0.0
+    }
+  ],
+  "forgetting": [
+    {
+      "seed": 0,
+      "use_ewc": false,
+      "batches": 5,
+      "per_batch_recall": [
+        1.0,
+        0.36363636363636365,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_recall": 0.0,
+      "forgetting_rate": 1.0
+    },
+    {
+      "seed": 0,
+      "use_ewc": true,
+      "batches": 5,
+      "per_batch_recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "final_recall": 1.0,
+      "forgetting_rate": 0.0
+    },
+    {
+      "seed": 1,
+      "use_ewc": false,
+      "batches": 5,
+      "per_batch_recall": [
+        1.0,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_recall": 0.0,
+      "forgetting_rate": 1.0
+    },
+    {
+      "seed": 1,
+      "use_ewc": true,
+      "batches": 5,
+      "per_batch_recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "final_recall": 1.0,
+      "forgetting_rate": 0.0
+    },
+    {
+      "seed": 2,
+      "use_ewc": false,
+      "batches": 5,
+      "per_batch_recall": [
+        1.0,
+        0.3888888888888889,
+        0.05555555555555555,
+        0.0,
+        0.0
+      ],
+      "final_recall": 0.0,
+      "forgetting_rate": 1.0
+    },
+    {
+      "seed": 2,
+      "use_ewc": true,
+      "batches": 5,
+      "per_batch_recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "final_recall": 1.0,
+      "forgetting_rate": 0.0
+    }
+  ],
+  "notes": [
+    "encoder=hash-fallback (sentence-transformers not used), dim=384",
+    "beta=24.0"
+  ]
+}
